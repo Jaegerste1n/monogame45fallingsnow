@@ -1,4 +1,7 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System;
+using System.Collections.Generic;
+using System.Runtime.CompilerServices;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 
@@ -9,6 +12,10 @@ namespace monogame45fallingsnow
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
         Texture2D flakeTexture, houseTexture;
+        Rectangle window, tempSnowFlake, houseRect;
+        Random generator;
+        List<Rectangle> snowFlakes;
+        Vector2 fallSpeed;
 
         public Game1()
         {
@@ -20,13 +27,22 @@ namespace monogame45fallingsnow
         protected override void Initialize()
         {
             // TODO: Add your initialization logic here
-
+            window = new Rectangle(0, 0, 800, 600);
+            _graphics.PreferredBackBufferWidth = window.Width;
+            _graphics.PreferredBackBufferHeight = window.Height;
+            _graphics.ApplyChanges();
+            generator = new Random();
+            snowFlakes = new List<Rectangle>();
+            fallSpeed = new Vector2(0, 2);
+            houseRect = new Rectangle(400, 300, 100, 120);
             base.Initialize();
         }
 
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
+            flakeTexture = Content.Load<Texture2D>("flake");
+            houseTexture = Content.Load<Texture2D>("house");
 
             // TODO: use this.Content to load your game content here
         }
@@ -35,7 +51,22 @@ namespace monogame45fallingsnow
         {
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
-
+            _spriteBatch.Begin();
+            for (int i = 0; i < snowFlakes.Count; i++)
+            {
+                snowFlakes[i] = new Rectangle(snowFlakes[i].X + (int)fallSpeed.X, snowFlakes[i].Y + (int)fallSpeed.Y, snowFlakes[i].Width, snowFlakes[i].Height);
+                if (snowFlakes[i].Y > window.Height)
+                {
+                    snowFlakes[i] = new Rectangle(generator.Next(window.Width), generator.Next(-10, 0), 8, 8);
+                }
+                if (snowFlakes[i].Y > houseRect.Height)
+                {
+                    
+                }
+;
+            }
+            
+            _spriteBatch.End();
             // TODO: Add your update logic here
 
             base.Update(gameTime);
@@ -44,7 +75,18 @@ namespace monogame45fallingsnow
         protected override void Draw(GameTime gameTime)
         {
             GraphicsDevice.Clear(Color.Black);
-
+            _spriteBatch.Begin();
+            _spriteBatch.Draw(houseTexture, houseRect, Color.White);
+            for (int i = 0; i < 1; i++)
+            {
+                tempSnowFlake = new Rectangle(generator.Next(window.Width), generator.Next(window.Height), 8, 8);
+                snowFlakes.Add(tempSnowFlake);
+            }
+            foreach (Rectangle snowFlake in snowFlakes)
+            {
+                _spriteBatch.Draw(flakeTexture, snowFlake, Color.White);
+            }
+            _spriteBatch.End();
             // TODO: Add your drawing code here
 
             base.Draw(gameTime);
