@@ -8,6 +8,7 @@ namespace monogame45fallingsnow
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
+        Texture2D flakeTexture, houseTexture;
 
         public Game1()
         {
@@ -42,7 +43,7 @@ namespace monogame45fallingsnow
 
         protected override void Draw(GameTime gameTime)
         {
-            GraphicsDevice.Clear(Color.CornflowerBlue);
+            GraphicsDevice.Clear(Color.Black);
 
             // TODO: Add your drawing code here
 
