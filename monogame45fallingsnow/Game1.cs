@@ -59,10 +59,7 @@ namespace monogame45fallingsnow
                 {
                     snowFlakes[i] = new Rectangle(generator.Next(window.Width), generator.Next(-10, 0), 8, 8);
                 }
-                if (snowFlakes[i].Y > houseRect.Height)
-                {
-                    
-                }
+                
 ;
             }
             
