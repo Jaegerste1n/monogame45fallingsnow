@@ -35,6 +35,14 @@ namespace monogame45fallingsnow
             snowFlakes = new List<Rectangle>();
             fallSpeed = new Vector2(0, 2);
             houseRect = new Rectangle(400, 300, 100, 120);
+
+            for (int i = 0; i < 100; i++)
+            {
+                int size = generator.Next(1, 5);
+                tempSnowFlake = new Rectangle(generator.Next(window.Width), generator.Next(window.Height), size, size);
+                snowFlakes.Add(tempSnowFlake);
+            }
+
             base.Initialize();
         }
 
@@ -54,10 +62,12 @@ namespace monogame45fallingsnow
             _spriteBatch.Begin();
             for (int i = 0; i < snowFlakes.Count; i++)
             {
-                snowFlakes[i] = new Rectangle(snowFlakes[i].X + (int)fallSpeed.X, snowFlakes[i].Y + (int)fallSpeed.Y, snowFlakes[i].Width, snowFlakes[i].Height);
+                snowFlakes[i] = new Rectangle(snowFlakes[i].X, snowFlakes[i].Y + snowFlakes[i].Width, snowFlakes[i].Width, snowFlakes[i].Height);
+                
                 if (snowFlakes[i].Y > window.Height)
                 {
-                    snowFlakes[i] = new Rectangle(generator.Next(window.Width), generator.Next(-10, 0), 8, 8);
+                    int size = generator.Next(1, 5);
+                    snowFlakes[i] = new Rectangle(generator.Next(window.Width), generator.Next(-10, 0), size, size);
                 }
                 
 ;
@@ -74,11 +84,7 @@ namespace monogame45fallingsnow
             GraphicsDevice.Clear(Color.Black);
             _spriteBatch.Begin();
             _spriteBatch.Draw(houseTexture, houseRect, Color.White);
-            for (int i = 0; i < 1; i++)
-            {
-                tempSnowFlake = new Rectangle(generator.Next(window.Width), generator.Next(window.Height), 8, 8);
-                snowFlakes.Add(tempSnowFlake);
-            }
+            
             foreach (Rectangle snowFlake in snowFlakes)
             {
                 _spriteBatch.Draw(flakeTexture, snowFlake, Color.White);
